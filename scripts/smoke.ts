@@ -5,12 +5,8 @@
  *   npm run smoke
  */
 import { loadCatalog, searchCatalog } from "../src/catalog.js";
-import {
-  loadFeed,
-  summarizeFeed,
-  findStops,
-  nextDepartures,
-} from "../src/gtfs.js";
+import { loadFeed } from "../src/feed.js";
+import { summarizeFeed, findStops, nextDepartures } from "gtfs-ts";
 
 const sources = await loadCatalog();
 console.log(`catalog: ${sources.length} feed sources loaded`);

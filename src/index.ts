@@ -7,15 +7,15 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { loadCatalog, searchCatalog } from "./catalog.js";
 import {
-  loadFeed,
   summarizeFeed,
   findStops,
   listRoutes,
   nextDepartures,
   gtfsTimeToSeconds,
-} from "./gtfs.js";
+} from "gtfs-ts";
+import { loadCatalog, searchCatalog } from "./catalog.js";
+import { loadFeed } from "./feed.js";
 
 const server = new McpServer({ name: "gtfs-mcp", version: "0.1.0" });
 
@@ -94,7 +94,7 @@ server.tool(
   async ({ feed_url }) => {
     try {
       const feed = await loadFeed(feed_url);
-      return json(summarizeFeed(feed));
+      return json({ ...summarizeFeed(feed), sample_routes: listRoutes(feed, 10) });
     } catch (e) {
       return fail(`summarize_feed failed: ${(e as Error).message}`);
     }

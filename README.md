@@ -54,7 +54,7 @@ Now ask your agent things like:
 
 `search_feeds` queries the [MobilityData Mobility Database](https://mobilitydatabase.org) catalog (which feeds exist, and where) and returns a stable `feed_url` for each match. The other four tools download that GTFS feed, parse the static timetable in memory (with a small cache so follow-up questions are fast), and answer from it. Service dates are resolved from `calendar.txt` and `calendar_dates.txt`, and after-midnight GTFS times such as `25:30:00` are handled correctly.
 
-The GTFS parsing core in [`src/gtfs.ts`](src/gtfs.ts) is written as pure functions with the network I/O isolated at the edges, so it is straightforward to test offline and to extract into a standalone library later.
+The GTFS parsing and querying is provided by the companion [`gtfs-ts`](https://github.com/bokangsibolla/gtfs-ts) library. This server adds the worldwide feed catalog and the MCP tool surface on top of it.
 
 ## Development
 
@@ -68,7 +68,6 @@ npm run build && npm run mcp-smoke   # end-to-end MCP protocol check
 
 - Live arrivals from GTFS-Realtime where an agency publishes it
 - Trip planning between two stops
-- Extract the GTFS parser into a standalone `gtfs-ts` library
 - Publish to npm so the server runs via `npx`
 
 ## Contributing
