@@ -43,6 +43,17 @@ npm publish
 
 There is no hosted deploy. Distribution is npm + GitHub. MCP clients (Claude Desktop, Cursor) point at the built `dist/index.js` over stdio. The roadmap includes publishing so the server can run via `npx`.
 
+## Verification
+
+Run before claiming a change is done, and show the passing output:
+
+```bash
+npm run build   # tsc -> dist/, catches type and compile errors
+npm test        # offline unit tests (vitest), no network needed
+```
+
+The smoke checks (`npm run smoke`, `npm run mcp-smoke`) make live network calls and are not part of the gate; run them only when verifying real-feed behaviour.
+
 ## Conventions
 
 - ESM only (`"type": "module"`, tsconfig `module`/`moduleResolution` NodeNext). Use `.js` extensions in relative imports.
